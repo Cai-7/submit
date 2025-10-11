@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飞书</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="header">
+        <span><strong>主页</strong></span>
+        <img src="images\个人头像.png" alt="" class="picture">
+        <img src="images\功能_点.png" alt="" class="picture">
+        <img src="images\提示.png" alt="" class="picture">
+        <img src="images\文档关系图(1).png" alt="" class="picture">
+        <img src="images\搜索(1).png" alt="" class="picture">
+
+    </div>
+    <div class="box">
+        <div class="botton">
+            <botton>
+                <img src="images\新建策略.png" class="icon">
+                <span class="main">新建</span><br>
+                <span class="lessor">新建文档开始协作</span>
+            </botton>
+        </div>
+
+        <ul class="menu">
+            <li class="hover">
+                <img src="images\文档.png" class="icon">
+                <span class="">文档</span>
+            </li>
+            <li class="hover">
+                <img src="images\表格.png" class="icon">
+                <span class="">表格</span>
+            </li>
+
+            <li class="hover">
+                <img src="images\幻灯片.png" class="icon">
+                <span class="">多维表格</span>
+            </li>
+            <li class="hover">
+                <img src="images\多维表格.png" class="icon">
+                <span class="">问卷</span>
+            </li>
+            <li class="hover">
+                <img src="images\问卷中心.png" class="icon">
+                <span class="">思维笔记</span>
+            </li>
+            <li class="hover">
+                <img src="images\思维笔记.png" class="icon">
+                <span class="">更多类型</span>
+            </li>
+            <li class="hover">
+                <img src="images\更多类型.png" class="icon">
+                <span class="">文件夹</span>
+            </li>
+            <li class="hover">
+                <img src="images\画板 1 副本 116.png" class="icon">
+                <span class="">画板</span>
+            </li>
+            <li class="hover">
+                <img src="images\思维导图.png" class="icon">
+                <span class="">思维导图</span>
+            </li>
+            <li class="hover">
+                <img src="images\流程图.png" class="icon">
+                <span class="">流程图</span>
+            </li>
+        </ul>
+
+
+    </div>
+    <div class="box">
+        <div class="botton">
+            <img src="images\云上传.png" class="icon">
+            <span class="main">上传</span><br>
+            <span class="lessor">上传本地文件</span>
+        </div>
+        <ul class="menu">
+            <li class="hover">
+                <img src="images\上传文件.png" class="icon">
+                <span>上传文件</span>
+            </li>
+            <li class="hover">
+                <img src="images\上传文件夹.png" class="icon">
+                <span>上传文件夹</span>
+            </li>
+            <li class="hover">
+                <img src="images\移动安全.png" class="icon">
+                <span>导入为在线文档</span>
+            </li>
+        </ul>
+    </div>
+    <div class="box">
+        <div class="botton">
+            <img src="images\库存商品.png" class="icon">
+            <span class="main">模板库</span><br>
+            <span class="lessor">选择模板快速新建</span>
+        </div>
+
+    </div>
+    <script>
+        let a = document.querySelectorAll('.box');
+        let b = document.querySelectorAll('.menu');
+        for (let i = 0; i < a.length; i++) {
+            a[i].onmouseover = () => {
+                b[i].style.display = 'block';
+            }
+            a[i].onmouseout = () => {
+                b[i].style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+
+</html>

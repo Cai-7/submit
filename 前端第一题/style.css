@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    margin-top: 10px;
+    height: 60px;
+}
+
+.picture {
+    float: right;
+    width: 5vs;
+    height: 5vh;
+    margin-right: 20px;
+}
+
+.header>span {
+    line-height: 30px;
+    font-weight: 500;
+    font-size: 30px;
+    margin-left: 20px;
+    margin-top: 17px;
+}
+
+.box {
+    float: left;
+    width: 30vw;
+    height: auto;
+    background-color: #fff;
+    margin-top: 25px;
+    margin-right: 20px;
+}
+
+.botton {
+    display: flex;
+    position: relative;
+    width: 25vw;
+    height: 64px;
+    margin: 1px 20px;
+    background-color: #fff;
+    border: 1px solid rgb(201, 198, 198);
+    border-radius: 10px;
+}
+
+
+.main {
+    position: absolute;
+    top: 10px;
+    left: 65px;
+    font-weight: 500;
+    font-size: 20px;
+    font-family: "weiruanyahei";
+
+
+
+}
+
+.lessor {
+    position: absolute;
+    top: 40px;
+    left: 65px;
+    font-family: "weiruanyahei";
+    line-height: 20px;
+    font-size: 15px;
+    color: gray
+}
+
+.icon {
+    order: -1;
+    width: 5vs;
+    height: 5vh;
+    margin-left: 10px;
+    margin-top: 10px;
+}
+
+.menu {
+    display: none;
+    width: 25vw;
+    height: auto;
+    margin: 1px 20px;
+    background-color: #fff;
+    border: 1px solid rgb(201, 198, 198);
+    border-radius: 10px;
+    list-style-type: none;
+
+}
+
+
+
+
+.hover:hover {
+    background-color: rgb(184, 179, 179);
+    border-radius: 10px;
+
+}
+
+.botton:hover {
+    background-color: rgb(184, 179, 179);
+    border-radius: 10px;
+}
+
+.hover>span {
+
+    font-weight: 500;
+    font-size: 20px;
+    font-family: "weiruanyahei";
+
+
+
+}
