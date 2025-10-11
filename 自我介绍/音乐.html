@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f9f7ea;
+        }
+
+        .nav {
+            position: absolute;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #f8b042;
+            border-bottom: #f8b042 2px solid;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        a {
+            width: 25%;
+            height: 100%;
+            font-size: 30px;
+
+            text-align: center;
+            line-height: 60px;
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+        }
+
+        a:hover {
+
+            transform: scaleY(1.2);
+        }
+
+        img {
+            width: 30px;
+            height: 30px;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .sidebar {
+            position: absolute;
+            left: 20px;
+
+            top: auto;
+
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            padding: 10px 0;
+
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .sidebar a {
+            display: block;
+            width: 140px;
+
+            height: 50px;
+            line-height: 50px;
+
+            padding-left: 20px;
+
+            font-size: 20px;
+            color: #4167B1;
+            text-decoration: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+
+        }
+
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding-left: 25px;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="生活照.html"><img src="images\海滩.png" alt="" class="icon">生活照</a>
+        <a href=""><img src="images\夏威夷衬衫.png" alt="" class="icon">爱好</a>
+        <a href=""><img src="images\遮阳伞.png" alt="" class="icon">无</a>
+        <a href=""><img src="images\ic_youyong.png" alt="" class="icon">留言板</a>
+    </div>
+    <div class="sidebar">
+        <a href="#">番剧</a>
+        <a href="#">音乐</a>
+        <a href="#">电脑</a>
+        <a href="#">汽车</a>
+        <a href="#">家具</a>
+        <a href="#">充电宝</a>
+        <a href="#">耳机</a>
+    </div>
+    <h1>MUSIC</h1>
+    <p>我平时很喜欢听歌，分享几首我喜欢的歌</p>
+</body>
+
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言板</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #f9f7ea;
+
+        }
+
+        nav {
+
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #f8b042;
+
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+        }
+
+        a {
+            width: 25%;
+            height: 100%;
+            font-size: 30px;
+            text-align: center;
+            line-height: 60px;
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            transform: scaleY(1.05);
+        }
+
+        nav a:hover img {
+            transform: rotate(10deg) scale(1.1);
+
+        }
+
+        .icon {
+            width: 30px;
+            height: 30px;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .container {
+            width: 45%;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ec6a52;
+            font-size: 50px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            transition: all .3s ease;
+            outline: none
+        }
+
+        textarea:focus {
+            height: 100px;
+
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #f8b042;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background-color: #ec6a52;
+        }
+
+        .total {
+            float: right;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .message-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .delete-btn {
+            float: right;
+            color: red;
+            cursor: pointer;
+        }
+
+        p {
+            font-size: 20px;
+            margin-left: 10px;
+        }
+
+        .message a {
+            float: right;
+            text-decoration: none;
+            color: red;
+            font-size: 16px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <nav> <a href="index.html"><img src="images\海滩.png" alt="" class="icon">主页</a>
+        <a href="生活照.html"><img src="images\夏威夷衬衫.png" alt="" class="icon">生活照</a>
+        <a href="爱好.html"><img src="images\遮阳伞.png" alt="" class="icon">爱好</a>
+        <a href="#"><img src="images\ic_youyong.png" alt="" class="icon">留言板</a>
+    </nav>
+
+
+    <div class="container">
+        <h1>留言板</h1>
+        <textarea id="messageInput" placeholder="请输入留言..."></textarea>
+        <span class="total">0字/200字</span>
+        <button id="addBtn">添加留言</button>
+        <div id="messageList"></div>
+
+        <script>
+            const total = document.querySelector('.total');
+            const messageInput = document.getElementById('messageInput');
+            const button = document.getElementById('addBtn');
+            const messageList = document.getElementById('messageList');
+            total.style.opacity = 0;
+            messageInput.addEventListener('focus', function () {
+                total.style.opacity = 1;
+            });
+            messageInput.addEventListener('blur', function () {
+                total.style.opacity = 0;
+            });
+            messageInput.addEventListener('input', function () {
+                total.innerHTML = `${messageInput.value.length} 字/200字`
+            });//字数展示
+
+
+
+            function getMessages() {
+                const stored = localStorage.getItem('messages');
+                if (!stored) return [];
+                try {
+                    const parsed = JSON.parse(stored);
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    console.error('解析留言数据失败：', e);
+                    return [];
+                }
+            }
+            function render() {
+                const messages = getMessages();
+                const newMessages = messages.map((msg, index) => {
+                    return `<div class="message">
+                    <a href="javascript:void(0)" data-id=${index}>删除</a>
+                        <p>${msg}</p></div>`;
+                }).join('');
+                messageList.innerHTML = newMessages;
+            }
+
+            addBtn.addEventListener('click', () => {
+                const content = messageInput.value.trim();
+                if (!content) {
+                    return alert('留言不能为空');
+                }
+                if (content.length > 200) {
+                    return alert('留言不能超过200字');
+                }
+
+
+                const messages = getMessages();
+                //console.log(messages);
+                //console.log(localStorage.getItem('messages'));
+                messages.unshift(content);
+                localStorage.setItem('messages', JSON.stringify(messages));
+                render();
+                messageInput.value = '';
+                total.innerHTML = `0 字/200字`;
+            });
+            render();
+
+
+            messageList.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    const messages = getMessages()
+                    messages.splice(e.target.dataset.id, 1);
+                    localStorage.setItem('messages', JSON.stringify(messages));
+                    render();
+
+                }
+            });
+
+
+        </script>
+    </div>
+
+</body>
+
+</html>

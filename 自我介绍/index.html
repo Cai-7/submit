@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自我介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f9f7ea;
+
+        }
+
+        nav {
+            position: absolute;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #f8b042;
+            border-bottom: #f8b042 2px solid;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        a {
+            width: 25%;
+            height: 100%;
+            font-size: 30px;
+            text-align: center;
+            line-height: 60px;
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+
+        }
+
+        a:hover {
+
+            transform: scale(1.05);
+
+        }
+
+        img {
+            width: 30px;
+            height: 30px;
+            vertical-align: middle;
+            margin-right: 10px;
+            transition: transform 0.3s ease;
+
+        }
+
+        nav a:hover img {
+            transform: rotate(10deg) scale(1.1);
+
+        }
+
+        main {
+            position: relative;
+            width: 50vw;
+            height: 50vh;
+            transform-style: preserve-3d;
+            transition: all 0.6s ease;
+        }
+
+        main:hover {
+            transform: rotateY(180deg);
+        }
+
+        .box {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #93aec1;
+            border-color: #93aec1;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            backface-visibility: hidden;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box h1,
+        .box h2,
+        .box h3,
+        .box h4,
+        .box p {
+            color: #f9f7ea;
+        }
+
+        h1 {
+            font-size: 80px;
+
+
+
+        }
+
+        h2 {
+            font-size: 60px;
+
+        }
+
+        h3 {
+            font-size: 40px;
+
+        }
+
+        h4 {
+            font-size: 30px;
+
+        }
+
+        p {
+            font-size: 20px;
+
+        }
+    </style>
+</head>
+
+<body>
+    <nav><a href="#"><img src="images\海滩.png" alt="">主页</a>
+        <a href="生活照.html"><img src="images\夏威夷衬衫.png" alt="">生活照</a>
+        <a href="爱好.html"><img src="images\遮阳伞.png" alt="">爱好</a>
+        <a href="留言板.html"><img src="images\ic_youyong.png" alt="">留言板</a>
+    </nav>
+
+    <main>
+        <div class="box back">
+            <h2>很抽象</h2>
+            <h3>有点点社恐</h3>
+            <h4>喜欢安静的环境</h4>
+            <h4>选择恐惧症患者</h4>
+            <h4>重度拖延症</h4>
+            <p>...</p>
+
+
+        </div>
+        <div class="box front">
+            <h1>我叫蔡煦嘉</h1>
+            <h2>来自25级1201班</h2>
+            <h3>性别：女</h3>
+            <h3>生日:2007/03/09</h3>
+            <h4>家乡:成都<br>MBTI:infp</h4>
+
+
+        </div>
+    </main>
+
+
+
+</body>
+
+</html>
